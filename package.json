@@ -1,0 +1,25 @@
+{
+  "name": "mioffice-pdf-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action for PDF operations — merge, split, extract, rotate, compress. By MiOffice.ai",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist",
+    "prepare": "npm run build"
+  },
+  "homepage": "https://www.mioffice.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MiOffice-ai/pdf-action"
+  },
+  "author": "JSVV SOLS LLC <hello@mioffice.ai>",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.3"
+  }
+}

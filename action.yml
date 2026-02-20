@@ -1,0 +1,42 @@
+name: 'MiOffice PDF Utils'
+description: 'Merge, split, extract, rotate, compress PDFs in your GitHub Actions workflow. By MiOffice.ai — the AI Office Suite.'
+author: 'JSVV SOLS LLC'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  action:
+    description: 'PDF action to perform: merge, split, extract, rotate, compress, metadata'
+    required: true
+  input:
+    description: 'Input PDF file path (or comma-separated paths for merge)'
+    required: true
+  output:
+    description: 'Output file or directory path'
+    required: false
+    default: 'output.pdf'
+  pages:
+    description: 'Page numbers for extract action (comma-separated, 1-based). Example: "1,3,5"'
+    required: false
+  degrees:
+    description: 'Rotation degrees for rotate action (90, 180, 270)'
+    required: false
+    default: '90'
+
+outputs:
+  output_path:
+    description: 'Path to the output file or directory'
+  page_count:
+    description: 'Number of pages (for metadata action)'
+  title:
+    description: 'PDF title (for metadata action)'
+  author:
+    description: 'PDF author (for metadata action)'
+  file_size:
+    description: 'Output file size in bytes'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
